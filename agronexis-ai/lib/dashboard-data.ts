@@ -5,6 +5,7 @@ import {
   Bell,
   CloudSun,
   CircleHelp,
+  CreditCard,
   Crosshair,
   Download,
   FileText,
@@ -17,6 +18,7 @@ import {
   Settings,
   ShieldCheck,
   Tractor,
+  UserCog,
   UsersRound,
   Wheat,
 } from "lucide-react";
@@ -28,8 +30,10 @@ export const dashboardNav = [
   { label: "Alerts", icon: Bell, href: "/alerts" },
   { label: "Analytics", icon: BarChart3, href: "/analytics" },
   { label: "Reports", icon: FileText, href: "/analytics" },
+  { label: "Account", icon: UserCog, href: "/account" },
+  { label: "Billing", icon: CreditCard, href: "/billing" },
   { label: "Settings", icon: Settings, href: "/settings" },
-  { label: "Support", icon: CircleHelp, href: "/dashboard" },
+  { label: "Support", icon: CircleHelp, href: "/help" },
 ];
 
 export const metricCards = [
@@ -168,6 +172,10 @@ export const searchSuggestions = [
   { label: "Disease Alerts", href: "/alerts" },
   { label: "Recent Analytics", href: "/analytics" },
   { label: "Profile Settings", href: "/profile" },
+  { label: "Account Billing", href: "/account" },
+  { label: "Invoices and Billing", href: "/billing" },
+  { label: "Help Center", href: "/help" },
+  { label: "Submit Support Ticket", href: "/help" },
 ];
 
 export const notifications = [

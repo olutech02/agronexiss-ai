@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { I18nProvider } from "@/components/i18n/i18n-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full scroll-smooth antialiased" data-scroll-behavior="smooth">
       <body className="min-h-full bg-[#071A2F] font-sans text-slate-100">
-        {children}
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   );

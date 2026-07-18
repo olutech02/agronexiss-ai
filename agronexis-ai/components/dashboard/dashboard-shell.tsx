@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { dashboardNav, notifications as notificationItems, searchSuggestions } from "@/lib/dashboard-data";
 import { clearAuthSession, getAuthSession, type AuthSession } from "@/lib/auth";
+import { languageStorageKey, languages, type LanguageCode } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type DashboardShellProps = {
@@ -28,14 +29,6 @@ type DashboardShellProps = {
 };
 
 type OpenMenu = "search" | "language" | "notifications" | "profile" | null;
-
-const languages = [
-  { label: "English", code: "EN" },
-  { label: "French", code: "FR" },
-  { label: "Spanish", code: "ES" },
-  { label: "Portuguese", code: "PT" },
-  { label: "Arabic", code: "AR" },
-];
 
 export function DashboardShell({ children, activeLabel = "Dashboard" }: DashboardShellProps) {
   const router = useRouter();
@@ -49,7 +42,7 @@ export function DashboardShell({ children, activeLabel = "Dashboard" }: Dashboar
   const [searchTerm, setSearchTerm] = useState("");
   const [language, setLanguage] = useState(() => {
     if (typeof window === "undefined") return languages[0];
-    const savedCode = window.localStorage.getItem("agronexis_language");
+    const savedCode = window.localStorage.getItem(languageStorageKey);
     return languages.find((item) => item.code === savedCode) ?? languages[0];
   });
   const [theme, setTheme] = useState<"dark" | "light">(() => {
@@ -128,6 +121,16 @@ export function DashboardShell({ children, activeLabel = "Dashboard" }: Dashboar
     return () => window.removeEventListener("agronexis-theme-change", handleSettingsTheme);
   }, []);
 
+  useEffect(() => {
+    const handleLanguageApplied = (event: Event) => {
+      const nextCode = (event as CustomEvent<{ code: LanguageCode }>).detail?.code;
+      setLanguage(languages.find((item) => item.code === nextCode) ?? languages[0]);
+    };
+
+    window.addEventListener("agronexis-language-applied", handleLanguageApplied);
+    return () => window.removeEventListener("agronexis-language-applied", handleLanguageApplied);
+  }, []);
+
   const handleLogout = () => {
     clearAuthSession();
     router.replace("/login");
@@ -148,7 +151,8 @@ export function DashboardShell({ children, activeLabel = "Dashboard" }: Dashboar
 
   const selectLanguage = (nextLanguage: (typeof languages)[number]) => {
     setLanguage(nextLanguage);
-    window.localStorage.setItem("agronexis_language", nextLanguage.code);
+    window.localStorage.setItem(languageStorageKey, nextLanguage.code);
+    window.dispatchEvent(new CustomEvent("agronexis-language-change", { detail: nextLanguage.code }));
     closeMenus();
   };
 
@@ -458,9 +462,9 @@ export function DashboardShell({ children, activeLabel = "Dashboard" }: Dashboar
                         ["Profile", "/profile"],
                         ["Dashboard", "/dashboard"],
                         ["Settings", "/settings"],
-                        ["Account", "/settings"],
-                        ["Billing", "/settings"],
-                        ["Help Center", "/dashboard"],
+                        ["Account", "/account"],
+                        ["Billing", "/billing"],
+                        ["Help Center", "/help"],
                       ].map(([label, href]) => (
                         <Link
                           key={label}

@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Activity, Menu, X } from "lucide-react";
+import { Activity, Languages, Menu, X } from "lucide-react";
+import { languages } from "@/lib/i18n";
 import { navItems } from "@/lib/data";
+import { useI18n } from "@/components/i18n/i18n-provider";
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const { language, setLanguage } = useI18n();
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
@@ -48,6 +51,21 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden items-center gap-3 md:flex">
+          <label className="flex h-10 items-center gap-2 rounded-lg border border-white/10 bg-white/8 px-3 text-sm font-medium text-slate-200">
+            <Languages className="h-4 w-4 text-sky-300" />
+            <select
+              aria-label="Select language"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as typeof language)}
+              className="bg-transparent text-sm font-semibold text-white outline-none [&_option]:bg-slate-950"
+            >
+              {languages.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.label} {item.code}
+                </option>
+              ))}
+            </select>
+          </label>
           <Link href="/login" className="text-sm font-medium text-slate-300 hover:text-white">
             Sign In
           </Link>
@@ -96,6 +114,21 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="grid gap-2 border-t border-white/10 p-2">
+          <label className="flex h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/8 px-4 text-sm font-medium text-slate-200">
+            <Languages className="h-4 w-4 text-sky-300" />
+            <select
+              aria-label="Select language"
+              value={language}
+              onChange={(event) => setLanguage(event.target.value as typeof language)}
+              className="w-full bg-transparent text-sm font-semibold text-white outline-none [&_option]:bg-slate-950"
+            >
+              {languages.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.label} {item.code}
+                </option>
+              ))}
+            </select>
+          </label>
           <Link
             href="/login"
             onClick={closeMenu}

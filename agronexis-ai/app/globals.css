@@ -16,6 +16,21 @@ body {
   color: var(--foreground);
 }
 
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+
+html[dir="rtl"] svg {
+  direction: ltr;
+}
+
 ::selection {
   background: #22c55e;
   color: #071a2f;

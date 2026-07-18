@@ -34,6 +34,7 @@ import {
   setAuthSession,
   type StoredUser,
 } from "@/lib/auth";
+import { languageStorageKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type ProfileForm = {
@@ -170,6 +171,7 @@ function languageFromCode(code: string | null) {
     ES: "Spanish",
     PT: "Portuguese",
     AR: "Arabic",
+    YO: "Yoruba",
   };
   return code ? map[code] ?? "English" : "English";
 }
@@ -181,6 +183,7 @@ function languageCode(language: string) {
     Spanish: "ES",
     Portuguese: "PT",
     Arabic: "AR",
+    Yoruba: "YO",
   };
   return map[language] ?? "EN";
 }
@@ -206,7 +209,7 @@ export function SettingsWorkspace() {
     return readStorage<AppSettings>(appStorageKey, {
       ...defaultAppSettings,
       theme: window.localStorage.getItem("agronexis_theme") === "light" ? "light" : "dark",
-      language: languageFromCode(window.localStorage.getItem("agronexis_language")),
+      language: languageFromCode(window.localStorage.getItem(languageStorageKey)),
     });
   });
   const [notifications, setNotifications] = useState<NotificationSettings>(() => readStorage(notificationStorageKey, defaultNotifications));
@@ -323,7 +326,8 @@ export function SettingsWorkspace() {
 
   const persistAppSettings = (settings: AppSettings) => {
     window.localStorage.setItem(appStorageKey, JSON.stringify(settings));
-    window.localStorage.setItem("agronexis_language", languageCode(settings.language));
+    window.localStorage.setItem(languageStorageKey, languageCode(settings.language));
+    window.dispatchEvent(new CustomEvent("agronexis-language-change", { detail: languageCode(settings.language) }));
     window.localStorage.setItem("agronexis_theme", settings.theme);
     window.dispatchEvent(new CustomEvent("agronexis-theme-change", { detail: settings.theme }));
   };
@@ -505,7 +509,7 @@ export function SettingsWorkspace() {
 
             <PanelCard title="Language" subtitle="Locale, timezone, and date formatting.">
               <div className="space-y-4">
-                <SelectField label="Language" value={appSettings.language} options={["English", "French", "Spanish", "Portuguese", "Arabic"]} onChange={(value) => updateAppSetting("language", value)} />
+                <SelectField label="Language" value={appSettings.language} options={["English", "French", "Spanish", "Portuguese", "Arabic", "Yoruba"]} onChange={(value) => updateAppSetting("language", value)} />
                 <SelectField label="Timezone" value={appSettings.timezone} options={["Africa/Lagos", "UTC", "America/New_York", "Europe/London", "Asia/Dubai"]} onChange={(value) => updateAppSetting("timezone", value)} />
                 <SelectField label="Date Format" value={appSettings.dateFormat} options={["DD MMM YYYY", "MM/DD/YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]} onChange={(value) => updateAppSetting("dateFormat", value)} />
               </div>
